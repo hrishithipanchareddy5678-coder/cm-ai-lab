@@ -27,3 +27,19 @@ The source log had no repeated RFI IDs and no identical rows. It had **19 pairs*
 With the packages in `requirements.txt` installed, run `python rfi_analysis.py`. The script reads the original CSV and writes its results to `outputs/`.
 
 For the Structural check, open the CSV in Excel, enter `days` in M1, and fill `=IF(I2="","",I2-B2)` from M2 through M251. Format column M as a number. Use `=AVERAGEIFS(M2:M251,C2:C251,"Structural",J2:J251,"Closed")`. The 35 matching rows total 181 calendar days, so the average is 5.17142857 days.
+
+## Which three overdue RFIs should go first at the OAC meeting?
+
+At Canyon View’s October 30, 2026 owner–architect–contractor (OAC) meeting, I would escalate **RFI-139, RFI-243, and RFI-248**. The age-only ranking would instead select **RFI-079, RFI-093, and RFI-124**. All three choices change when the ranking accounts for recorded impacts and priority.
+
+I ranked the 13 overdue open RFIs by claimed schedule-impact days (most first), then whether the log recorded a cost impact of Yes, then priority (High, Medium, Low), then calendar days overdue (most first). RFI ID breaks ties. All 13 show zero claimed schedule-impact days. I treated TBD as unresolved and kept it visible in the comparison. This is a meeting-triage rule. The project team would still need to check the work sequence and confirm the impacts.
+
+| Escalation rank | RFI and subject | Assigned to | Days overdue | Priority | Recorded cost | Reason |
+| ---: | --- | --- | ---: | --- | --- | --- |
+| 1 | RFI-139, VAV box access clearance in Room 425 | MEP Engineer | 149 | Medium | Yes | An older cost-flagged issue. Ask for a clearance decision and a cost estimate. |
+| 2 | RFI-243, receptacle heights in Exam 104 | MEP Engineer | 1 | Low | Yes | The cost flag moves it up despite its recent due date. Ask what work or cost is affected. |
+| 3 | RFI-248, window sill height in Room 334 | Architect | 1 | High | TBD | The sole High-priority overdue item. Ask for the height decision and clarification of the cost flag. |
+
+The oldest-first list would start with **RFI-079 (211 days)**, **RFI-093 (190 days)**, and **RFI-124 (163 days)**. I would still follow up on these aged items and ask whether any is blocking scheduled work. RFI-124 warrants a check against the earlier fire riser room clearance RFIs.
+
+Run `python rfi_analysis.py` and then `python escalation_analysis.py` to reproduce the [comparison of all 13 overdue RFIs](outputs/overdue_escalation_comparison.csv). For an independent check, find RFI-139 in the original CSV. Its required date is June 3, 2026. In Excel, `=DATE(2026,10,30)-DATE(2026,6,3)` should return **149**. The same row shows Medium priority and Yes for cost impact.
